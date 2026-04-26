@@ -2,6 +2,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import useAuthStore from '../context/authStore';
+import Logo from './Logo';
 
 const Navbar = () => {
   const { isAuthenticated, user, logout } = useAuthStore();
@@ -31,20 +32,16 @@ const Navbar = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/80 backdrop-blur-xl border-b border-white/60 shadow-sm'
-          : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-dark-900/95 backdrop-blur-xl border-b border-dark-700 shadow-sm"
     >
       <div className="page-container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
-              <span className="text-white text-sm font-bold">T</span>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="text-white hover:text-brand-400 transition-colors">
+              <Logo className="w-10 h-10" />
             </div>
-            <span className="text-xl font-display font-semibold text-gray-900">
+            <span className="text-xl font-bold text-white tracking-wide">
               Thriftyy
             </span>
           </Link>
@@ -64,8 +61,8 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-600">
-                  Hi, <span className="font-medium text-purple-700">{user?.name?.split(' ')[0]}</span>
+                <span className="text-sm text-gray-400">
+                  Hi, <span className="font-bold text-white">{user?.name?.split(' ')[0]}</span>
                 </span>
                 <button
                   onClick={handleLogout}
@@ -76,7 +73,7 @@ const Navbar = () => {
               </div>
             ) : (
               <>
-                <Link to="/login" className="btn-ghost">Sign in</Link>
+                <Link to="/login" className="btn-ghost text-gray-300">Sign in</Link>
                 <Link to="/register" className="btn-primary">Get Started</Link>
               </>
             )}
@@ -87,9 +84,9 @@ const Navbar = () => {
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5"
           >
-            <span className={`w-5 h-0.5 bg-gray-900 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`w-5 h-0.5 bg-gray-900 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`w-5 h-0.5 bg-gray-900 transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`w-5 h-0.5 bg-white transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`w-5 h-0.5 bg-white transition-all ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`w-5 h-0.5 bg-white transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </div>
@@ -101,23 +98,23 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-b border-gray-100"
+            className="md:hidden bg-dark-900/95 backdrop-blur-xl border-b border-dark-700"
           >
             <div className="page-container py-4 flex flex-col gap-2">
-              <Link to="/clothes" className="btn-ghost justify-start">Browse</Link>
+              <Link to="/clothes" className="btn-ghost justify-start text-left text-gray-200">Browse</Link>
               {isAuthenticated && (
-                <Link to="/dashboard" className="btn-ghost justify-start">Dashboard</Link>
+                <Link to="/dashboard" className="btn-ghost justify-start text-left text-gray-200">Dashboard</Link>
               )}
               {user?.role === 'admin' && (
-                <Link to="/admin" className="btn-ghost justify-start">Admin</Link>
+                <Link to="/admin" className="btn-ghost justify-start text-left text-gray-200">Admin</Link>
               )}
-              <div className="border-t border-gray-100 pt-3 mt-1 flex flex-col gap-2">
+              <div className="border-t border-dark-700 pt-3 mt-1 flex flex-col gap-3">
                 {isAuthenticated ? (
-                  <button onClick={handleLogout} className="btn-secondary">Logout</button>
+                  <button onClick={handleLogout} className="btn-secondary w-full">Logout</button>
                 ) : (
                   <>
-                    <Link to="/login" className="btn-secondary">Sign in</Link>
-                    <Link to="/register" className="btn-primary">Get Started</Link>
+                    <Link to="/login" className="btn-secondary w-full text-center">Sign in</Link>
+                    <Link to="/register" className="btn-primary w-full text-center">Get Started</Link>
                   </>
                 )}
               </div>
@@ -132,10 +129,10 @@ const Navbar = () => {
 const NavLink = ({ to, children, active }) => (
   <Link
     to={to}
-    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg ${
+    className={`relative px-4 py-2 text-sm font-bold transition-colors duration-200 rounded-lg ${
       active
-        ? 'text-purple-700 bg-purple-50'
-        : 'text-gray-600 hover:text-purple-700 hover:bg-purple-50'
+        ? 'text-brand-400 bg-brand-500/10'
+        : 'text-gray-300 hover:text-brand-400 hover:bg-dark-800'
     }`}
   >
     {children}

@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import IntroAnimation from './components/IntroAnimation';
 
 // Lazy-loaded pages
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -23,6 +24,7 @@ const PageLoader = () => (
 function App() {
   return (
     <BrowserRouter>
+      <IntroAnimation />
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1">

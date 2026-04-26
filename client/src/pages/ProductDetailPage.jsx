@@ -31,15 +31,19 @@ const ProductDetailPage = () => {
   }, [id]);
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-12 h-12 rounded-full border-4 border-purple-300 border-t-purple-600 animate-spin" />
+    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+      <div className="w-12 h-12 rounded-full border-4 border-dark-700 border-t-brand-500 animate-spin" />
     </div>
   );
 
   if (error) return (
-    <div className="min-h-screen flex items-center justify-center flex-col gap-4">
-      <div className="text-6xl">😕</div>
-      <p className="text-gray-500">{error}</p>
+    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center flex-col gap-4">
+      <div className="text-6xl opacity-50">
+        <svg className="w-16 h-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <p className="text-gray-400 font-bold">{error}</p>
       <Link to="/clothes" className="btn-primary">Back to Browse</Link>
     </div>
   );
@@ -49,15 +53,15 @@ const ProductDetailPage = () => {
   const { title, description, category, size, pricePerDay, availability, imageUrl, brand, color, material } = cloth;
 
   return (
-    <div className="min-h-screen bg-fog pt-20">
+    <div className="min-h-screen bg-[#0a0a0a] pt-20">
       {/* Breadcrumb */}
       <div className="page-container pt-6 pb-2">
-        <nav className="flex items-center gap-2 text-sm text-gray-400">
-          <Link to="/" className="hover:text-purple-600 transition-colors">Home</Link>
-          <span>/</span>
-          <Link to="/clothes" className="hover:text-purple-600 transition-colors">Browse</Link>
-          <span>/</span>
-          <span className="text-gray-700 font-medium truncate max-w-xs">{title}</span>
+        <nav className="flex items-center gap-2 text-sm font-bold text-gray-500 uppercase tracking-wider">
+          <Link to="/" className="hover:text-brand-400 transition-colors">Home</Link>
+          <span className="text-dark-600">/</span>
+          <Link to="/clothes" className="hover:text-brand-400 transition-colors">Browse</Link>
+          <span className="text-dark-600">/</span>
+          <span className="text-gray-300 truncate max-w-xs">{title}</span>
         </nav>
       </div>
 
@@ -69,11 +73,11 @@ const ProductDetailPage = () => {
             animate={{ opacity: 1, x: 0 }}
             className="relative"
           >
-            <div className="rounded-3xl overflow-hidden aspect-[3/4] bg-white shadow-card">
+            <div className="rounded-3xl overflow-hidden aspect-[3/4] bg-dark-900 border border-dark-700 shadow-card">
               <img
                 src={imageUrl}
                 alt={title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
                 onError={(e) => {
                   e.target.src = `https://picsum.photos/seed/${id}/600/800`;
                 }}
@@ -82,7 +86,7 @@ const ProductDetailPage = () => {
 
             {/* Badge */}
             <div className="absolute top-4 left-4">
-              <span className={`badge border ${availability ? 'badge-available' : 'badge-unavailable'}`}>
+              <span className={`badge border ${availability ? 'badge-available shadow-[0_0_10px_rgba(45,212,191,0.3)]' : 'badge-unavailable'}`}>
                 {availability ? '● Available to Rent' : '● Currently Unavailable'}
               </span>
             </div>
@@ -97,37 +101,37 @@ const ProductDetailPage = () => {
             {/* Category */}
             <div className="flex items-center gap-3 mb-4">
               <span className={`badge border ${getCategoryColor(category)}`}>
-                {getCategoryEmoji(category)} {category}
+                {getCategoryEmoji(category)} <span className="capitalize">{category}</span>
               </span>
-              <span className="text-sm text-gray-400">Size {size}</span>
+              <span className="text-sm font-bold text-gray-400">Size {size}</span>
             </div>
 
             {/* Title & Brand */}
-            {brand && <p className="text-sm text-purple-600 font-medium mb-1">{brand}</p>}
-            <h1 className="font-display text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4">
+            {brand && <p className="text-sm text-brand-400 font-bold mb-1 uppercase tracking-widest">{brand}</p>}
+            <h1 className="font-sans text-3xl lg:text-5xl font-black text-white leading-tight mb-4 tracking-tight">
               {title}
             </h1>
 
             {/* Price */}
             <div className="flex items-end gap-3 mb-6">
-              <span className="text-4xl font-bold gradient-text">{formatCurrency(pricePerDay)}</span>
-              <span className="text-gray-400 mb-1">per day</span>
+              <span className="text-4xl font-black text-white">{formatCurrency(pricePerDay)}</span>
+              <span className="text-gray-400 mb-1 font-bold">per day</span>
             </div>
 
             {/* Description */}
-            <p className="text-gray-600 leading-relaxed mb-6">{description}</p>
+            <p className="text-gray-400 leading-relaxed mb-8 font-medium">{description}</p>
 
             {/* Details grid */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid grid-cols-2 gap-4 mb-10">
               {[
                 { label: 'Category', value: category },
                 { label: 'Size', value: size },
                 { label: 'Color', value: color || 'N/A' },
                 { label: 'Material', value: material || 'N/A' },
               ].map(({ label, value }) => (
-                <div key={label} className="bg-white rounded-xl p-3 border border-gray-100">
-                  <p className="text-xs text-gray-400 mb-0.5 uppercase tracking-wide">{label}</p>
-                  <p className="text-sm font-semibold text-gray-800 capitalize">{value}</p>
+                <div key={label} className="bg-dark-800 rounded-xl p-4 border border-dark-700">
+                  <p className="text-xs text-gray-500 mb-1 font-bold uppercase tracking-wider">{label}</p>
+                  <p className="text-sm font-black text-gray-200 capitalize">{value}</p>
                 </div>
               ))}
             </div>
@@ -138,17 +142,17 @@ const ProductDetailPage = () => {
                 <button
                   onClick={() => setBookingOpen(true)}
                   id="rent-btn"
-                  className="btn-primary flex-1 py-4 text-base"
+                  className="btn-primary flex-1 py-4 text-base shadow-[0_0_20px_rgba(45,212,191,0.3)]"
                 >
-                  ✨ Rent This Look
+                  Rent This Look
                 </button>
               ) : (
-                <div className="flex-1 px-6 py-4 bg-gray-100 rounded-full text-center text-gray-500 font-medium">
+                <div className="flex-1 px-6 py-4 bg-dark-800 border border-dark-700 rounded-full text-center text-gray-500 font-bold">
                   Currently Unavailable
                 </div>
               )}
               <Link to="/clothes" className="btn-secondary px-6 py-4">
-                ← Browse More
+                ← Browse
               </Link>
             </div>
 
@@ -157,9 +161,9 @@ const ProductDetailPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl p-4 text-sm font-medium"
+                className="mt-6 bg-brand-500/10 border border-brand-500/30 text-brand-400 rounded-xl p-4 text-sm font-bold shadow-[0_0_15px_rgba(45,212,191,0.1)]"
               >
-                ✅ Booking confirmed! Check your dashboard for details.
+                Booking confirmed! Check your dashboard for details.
               </motion.div>
             )}
           </motion.div>

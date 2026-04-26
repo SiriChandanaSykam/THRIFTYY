@@ -26,37 +26,30 @@ export const calculateTotalPrice = (pricePerDay, startDate, endDate) => {
   return days * pricePerDay;
 };
 
+// Updated colors for dark theme
 export const getCategoryColor = (category) => {
   const colors = {
-    wedding: 'bg-rose-50 text-rose-700 border-rose-200',
-    party: 'bg-pink-50 text-pink-700 border-pink-200',
-    ethnic: 'bg-amber-50 text-amber-700 border-amber-200',
-    casual: 'bg-sky-50 text-sky-700 border-sky-200',
-    festive: 'bg-orange-50 text-orange-700 border-orange-200',
-    designer: 'bg-violet-50 text-violet-700 border-violet-200',
+    wedding: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+    party: 'bg-pink-500/10 text-pink-400 border-pink-500/20',
+    ethnic: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+    casual: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+    festive: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
+    designer: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
   };
-  return colors[category] || 'bg-gray-50 text-gray-700 border-gray-200';
+  return colors[category] || 'bg-dark-700 text-gray-400 border-dark-600';
 };
 
 export const getCategoryEmoji = (category) => {
-  const emojis = {
-    wedding: '💍',
-    party: '🎉',
-    ethnic: '🪷',
-    casual: '👗',
-    festive: '✨',
-    designer: '👑',
-  };
-  return emojis[category] || '👗';
+  return '';
 };
 
 export const getStatusColor = (status) => {
   const colors = {
-    booked: 'bg-blue-50 text-blue-700 border-blue-200',
-    cancelled: 'bg-gray-100 text-gray-600 border-gray-200',
-    returned: 'bg-purple-50 text-purple-700 border-purple-200',
+    booked: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    cancelled: 'bg-dark-600 text-gray-400 border-dark-500',
+    returned: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   };
-  return colors[status] || 'bg-gray-50 text-gray-700 border-gray-200';
+  return colors[status] || 'bg-dark-700 text-gray-400 border-dark-600';
 };
 
 export const truncate = (str, n = 80) => {

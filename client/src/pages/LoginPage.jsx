@@ -1,124 +1,109 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { authService } from '../services';
 import useAuthStore from '../context/authStore';
+import { authService } from '../services';
 
 const LoginPage = () => {
-  const [form, setForm] = useState({ email: '', password: '' });
-  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const { login } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/';
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const from = location.state?.from?.pathname || '/dashboard';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setLoading(true);
     try {
-      setLoading(true);
-      const res = await authService.login(form);
+      const res = await authService.login(formData);
       login(res.data.user, res.data.token);
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.message || 'Login failed');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-hero-gradient flex items-center justify-center px-4 pt-16">
-      {/* Blobs */}
-      <div className="fixed top-20 -left-20 w-96 h-96 rounded-full bg-purple-200/30 blur-3xl pointer-events-none blob-1" />
-      <div className="fixed bottom-0 right-0 w-80 h-80 rounded-full bg-violet-200/30 blur-3xl pointer-events-none blob-2" />
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#Fdfbf9] relative overflow-hidden">
+      {/* Background blobs */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-200/50 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-100/50 rounded-full blur-[120px] pointer-events-none" />
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md relative z-10"
       >
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
-              <span className="text-white font-bold">T</span>
-            </div>
-            <span className="text-2xl font-display font-semibold">Thriftyy</span>
-          </Link>
-          <h1 className="font-display text-3xl font-bold text-gray-900">Welcome back</h1>
-          <p className="text-gray-500 mt-2">Sign in to your account</p>
-        </div>
+        <div className="card-glass p-8 md:p-10 border border-brand-200 shadow-xl bg-white rounded-[32px]">
+          <div className="text-center mb-8">
+            <h1 className="font-sans text-3xl font-black text-dark-900 mb-2 tracking-tight">Welcome Back</h1>
+            <p className="text-dark-600 font-medium">Sign in to your Thriftyy account</p>
+          </div>
 
-        {/* Card */}
-        <div className="card-glass p-8">
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+              <label className="block text-xs font-bold text-dark-500 mb-2 uppercase tracking-wider">Email Address</label>
               <input
-                id="email"
                 type="email"
-                name="email"
-                placeholder="your@email.com"
-                value={form.email}
-                onChange={handleChange}
-                className="input-field"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="input-field bg-[#Fdfbf9] border-brand-200 text-dark-900"
+                placeholder="you@example.com"
                 required
               />
             </div>
-
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+              <label className="block text-xs font-bold text-dark-500 mb-2 uppercase tracking-wider">Password</label>
               <input
-                id="password"
                 type="password"
-                name="password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="input-field bg-[#Fdfbf9] border-brand-200 text-dark-900"
                 placeholder="••••••••"
-                value={form.password}
-                onChange={handleChange}
-                className="input-field"
                 required
               />
             </div>
 
             {error && (
-              <motion.div
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl p-3"
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-sm text-rose-500 font-bold text-center bg-rose-50 py-2 rounded-lg"
               >
                 {error}
-              </motion.div>
+              </motion.p>
             )}
 
             <button
               type="submit"
-              id="login-btn"
               disabled={loading}
-              className="btn-primary w-full py-3.5 disabled:opacity-60"
+              className="btn-primary w-full py-4 text-base shadow-md disabled:opacity-70"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
-          {/* Demo credentials */}
-          <div className="mt-5 p-4 bg-purple-50 rounded-xl border border-purple-100">
-            <p className="text-xs font-semibold text-purple-700 mb-2">Demo Credentials:</p>
-            <p className="text-xs text-purple-600">Admin: admin@thriftyy.com / admin123</p>
-            <p className="text-xs text-purple-600">User: user@thriftyy.com / user123</p>
+          <p className="text-center mt-8 text-sm text-dark-500 font-medium">
+            Don't have an account?{' '}
+            <Link to="/register" className="text-brand-600 font-bold hover:underline">
+              Create one
+            </Link>
+          </p>
+
+          {/* Test credentials info */}
+          <div className="mt-8 p-4 bg-[#Fdfbf9] rounded-xl border border-brand-100 text-xs text-dark-500">
+            <p className="font-bold text-dark-600 mb-1">Demo Credentials:</p>
+            <p>Admin: admin@thriftyy.com / admin123</p>
+            <p>User: user@thriftyy.com / user123</p>
           </div>
         </div>
-
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-purple-600 font-medium hover:underline">
-            Create one →
-          </Link>
-        </p>
       </motion.div>
     </div>
   );

@@ -17,7 +17,8 @@
 - 📋 **Booking Management** — view active rentals, cancel bookings, history
 - 👤 **User Dashboard** — profile overview, booking stats, active rentals
 - 🛡️ **Admin Panel** — manage inventory, bookings, users; update booking statuses
-- 🎭 **3D Hero Object** — React Three Fiber animated sculpture
+- 📸 **Image Uploads** — built-in image upload for admin inventory (no more broken links)
+- 🎬 **3D Background Carousel** — rotating 3D cylinder of featured outfits
 - 🎬 **Framer Motion Animations** — page transitions, card reveals, smooth modals
 - 📱 **Fully Responsive** — mobile-first design
 
@@ -159,7 +160,7 @@ thriftyy/
 │   │   │   ├── Footer.jsx
 │   │   │   ├── ClothCard.jsx
 │   │   │   ├── BookingModal.jsx
-│   │   │   ├── Hero3D.jsx      ← Three.js 3D object
+│   │   │   ├── index.css       ← 3D Carousel CSS
 │   │   │   └── ProtectedRoute.jsx
 │   │   ├── pages/
 │   │   │   ├── HomePage.jsx
@@ -207,7 +208,8 @@ thriftyy/
 │   │   └── seedData.js
 │   ├── .env.example
 │   ├── package.json
-│   └── server.js
+│   ├── server.js
+│   └── uploads/                ← Image upload storage
 │
 ├── .gitignore
 ├── package.json                ← Root with concurrently scripts
@@ -268,10 +270,10 @@ All routes are prefixed with `/api`.
 
 ## 🎨 Design System
 
-- **Font**: Inter (sans-serif) + Playfair Display (headings)
-- **Colors**: Purple/violet gradient palette with soft pastel backgrounds
-- **Style**: Glassmorphism cards, frosted UI, soft shadows
-- **Animations**: Framer Motion page transitions, staggered card reveals, animated blobs
+- **Font**: Inter (sans-serif) + Fraunces (hero headings)
+- **Colors**: Teal/Mint gradient palette with clean white enterprise backgrounds
+- **Style**: Modern minimalist, MetaMask-inspired enterprise UI
+- **Animations**: 3D CSS Carousel, Framer Motion transitions, staggered card reveals
 
 ---
 

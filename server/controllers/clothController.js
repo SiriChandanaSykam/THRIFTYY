@@ -49,7 +49,11 @@ const getClothById = async (req, res) => {
 // @access  Admin
 const createCloth = async (req, res) => {
   try {
-    const cloth = await Cloth.create(req.body);
+    const clothData = { ...req.body };
+    if (req.file) {
+      clothData.imageUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
+    }
+    const cloth = await Cloth.create(clothData);
     res.status(201).json({ success: true, cloth });
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -61,7 +65,11 @@ const createCloth = async (req, res) => {
 // @access  Admin
 const updateCloth = async (req, res) => {
   try {
-    const cloth = await Cloth.findByIdAndUpdate(req.params.id, req.body, {
+    const clothData = { ...req.body };
+    if (req.file) {
+      clothData.imageUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
+    }
+    const cloth = await Cloth.findByIdAndUpdate(req.params.id, clothData, {
       new: true,
       runValidators: true,
     });

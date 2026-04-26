@@ -9,8 +9,8 @@ export const authService = {
 export const clothService = {
   getAll: (params) => api.get('/clothes', { params }),
   getById: (id) => api.get(`/clothes/${id}`),
-  create: (data) => api.post('/clothes', data),
-  update: (id, data) => api.put(`/clothes/${id}`, data),
+  create: (data) => api.post('/clothes', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  update: (id, data) => api.put(`/clothes/${id}`, data, { headers: { 'Content-Type': 'multipart/form-data' } }),
   delete: (id) => api.delete(`/clothes/${id}`),
 };
 
