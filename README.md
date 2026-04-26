@@ -113,21 +113,8 @@ VITE_API_URL=http://localhost:5000/api
 
 ---
 
-### Step 5: Seed sample data (recommended)
 
-```bash
-npm run seed
-```
-
-This adds:
-- **18 premium clothing items** across all categories
-- **1 admin account**: `admin@thriftyy.com` / `admin123`
-- **1 test user**: `user@thriftyy.com` / `user123`
-- **1 sample booking**
-
----
-
-### Step 6: Run the application
+### Step 5: Run the application
 
 ```bash
 npm run dev
